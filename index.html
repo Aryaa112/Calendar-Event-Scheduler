@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calendar App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>📅 Event Scheduler</h1>
+
+  <div class="header">
+    <button id="prev">←</button>
+
+    <select id="monthSelect"></select>
+    <select id="yearSelect"></select>
+
+    <button id="next">→</button>
+  </div>
+
+  <div class="view-switch">
+    <button id="monthBtn" onclick="switchView('month')">Month</button>
+    <button id="weekBtn" onclick="switchView('week')">Week</button>
+    <button id="dayBtn" onclick="switchView('day')">Day</button>
+  </div>
+
+  <div id="daysHeader" class="days-header"></div>
+  <div id="calendar"></div>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3>Event</h3>
+
+    <input id="title" placeholder="Event Title"><br>
+    <p id="errorMsg">Title is required</p>
+
+    <input id="time" type="time"><br>
+
+    <select id="category">
+      <option>Work</option>
+      <option>Personal</option>
+      <option>Study</option>
+    </select><br>
+
+    <button onclick="saveEvent()">Save</button>
+    <button id="deleteBtn" onclick="deleteCurrentEvent()" disabled>Delete</button>
+    <button onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<div id="snackbar"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
